@@ -291,7 +291,7 @@ main section { scroll-margin-top: calc(88px + env(safe-area-inset-top, 0px)); } 
 
 .lede { margin: 0 0 26px; max-width: 44ch; font-size: clamp(17px, 1.9vw, 19.5px); color: var(--ink-soft); }
 
-/* «قريبًا» — a stitched fabric tag, unmistakably NOT a control */
+/* «متوفر على App Store» — a stitched fabric tag, unmistakably NOT a control */
 .store-tag {
   display: inline-flex; flex-direction: column; gap: 2px;
   margin: 0; padding: 12px 20px;
@@ -1475,21 +1475,18 @@ html { scrollbar-color: rgba(201,150,47,.5) transparent; scrollbar-width: thin; 
       <p class="lede">تنشر وتصوّت وتلعب مع أهل فريجك، وأذكارك ومواقيت صلاتك في نفس التطبيق.</p>
 
       <!-- stitched tag (not a control) + the jewel anchor (the raised species).
-           قبل النزول: لا رابط بيتا ولا رابط متجر — صفحة المتجر ما تفتح
-           قبل النزول — فالجوهرة بريدٌ يطلب خبر النزول، نفس وعد web/support.html.
-           «App Store» في الوسم داخل bdi بـlang="en" لا span: قاعدة .store-tag span
-           تصغّر أي span داخله.
-           يوم النزول: الجوهرة ← https://apps.apple.com/app/id6779431772 (ASC_APP_ID
-           في src/app/update-gate.tsx) ونصُّها ← «نزّله من App Store»، ويصير «قريبًا في»
-           ← «متوفر على» في الوسم،
-           ويسقط السطر اللي تحت. -->
+           بعد النزول (المرحلة ٢ في APPSTORE.md، نُشرت 2026-11-24 والتطبيق حيٌّ في
+           المتاجر الستّة): الوسم «متوفر على App Store»، والجوهرة رابطُ صفحة المتجر
+           https://apps.apple.com/app/id6779431772 (ASC_APP_ID في
+           src/app/update-gate.tsx)، وسقط سطرُ المراجعة الذي كان تحتها.
+           «App Store» داخل bdi بـlang="en" لا span: قاعدة .store-tag span تصغّر أي
+           span داخل الوسم، والجوهرةُ تتبعه بالنمط نفسه. -->
       <p style="margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:10px">
-        <span class="store-tag"><b>قريبًا في <bdi lang="en">App&nbsp;Store</bdi></b><span>مجاني · للآيفون</span></span>
-        <a class="jewel" href="mailto:team@firjan.app">خبّرني أول ما ينزل</a>
+        <span class="store-tag"><b>متوفر على <bdi lang="en">App&nbsp;Store</bdi></b><span>مجاني · للآيفون</span></span>
+        <a class="jewel" href="https://apps.apple.com/app/id6779431772">نزّله من <bdi lang="en">App&nbsp;Store</bdi></a>
         <a class="quiet" href="#games">شوف الألعاب</a>
       </p>
 
-      <p class="store-note">تنزّله من <span lang="en">App&nbsp;Store</span> بالبحث عن «فرجان»، ولو ما لقيته بعد فهو قيد المراجعة.</p>
 
       <div class="hero-chips">
         <span><b>ست</b> ألعاب جماعية لحظية</span>
