@@ -1,9 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    فرجان — the content pages (الدعم · الخصوصية · الشروط · المجتمع · ٤٠٤ · الرفقة · g).
-   v13 «يوم في الفريج» — the homepage's day, one stop of it: every page opens on
-   the dawn sky with the sun on the horizon (the masthead), then reads as plain
-   daylight paper: one column, hairline rows, Amiri headings. It replaced v12
-   «سدو سائل» (2026-12-04, with the homepage): no sadu, no glass plates.
+   v14 «يوم في الفريج» — the homepage's day, one hour of it per page: the
+   masthead is that hour's sky (dawn by default), a small day arc over the title
+   lights the hour, and the page reads as plain daylight paper: one column,
+   hairline rows, Amiri headings. v13 (2026-12-04, with the homepage) replaced
+   v12 «سدو سائل»: no sadu, no glass plates; v14 gave each page its hour.
 
    index.html is self-contained and does NOT use this file; everything else does,
    so every class below is shared by hand-written AND generated pages. The
@@ -19,7 +20,8 @@
      --gold-text #6F5412. Every gold word on paper obeys it.
    · never letter-space Arabic (it tears the joins); Latin only.
    · every interactive target ≥44px; prefers-reduced-motion kills all motion.
-   · no color-mix, no CSS nesting, no :has() — literals only.
+   · no color-mix, no CSS nesting; :has() only in «ساعة لكل صفحة», where a
+     browser without it loses nothing but the hour.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @font-face { font-family: "Amiri";   font-weight: 700; font-display: swap; src: url(fonts/amiri-700.woff2) format("woff2"); }
@@ -305,6 +307,103 @@ footer p { margin: 0; }
 footer a { display: inline-block; padding: 10px 4px; margin: 0; min-width: 40px; color: var(--ink-soft); text-decoration: none; }   /* padding, not margin — the target grows, not the gap */
 footer a:hover { color: var(--maroon); }
 .made { margin-top: 2px; font-family: "Amiri", "Geeza Pro", serif; font-weight: 700; font-size: 20px; color: var(--ink); }
+
+/* ── ساعة لكل صفحة — every page wears one hour of the homepage's day ──────
+   الدعم = الظهر · الشروط = العصر · المجتمع = المغرب · الخصوصية = العشاء; a page
+   with no open tab (٤٠٤ · الرفقة · g) stays at الفجر, the masthead above.
+   The generated pages carry no page class, so the hour is read from the open
+   tab with :has() — the one place this file uses it. A browser without :has()
+   (iOS before 15.4) keeps the dawn on every page and the الفجر dot on the arc.
+   Screen only: the print rules below must keep winning on paper. */
+@media screen {
+  h1::before {
+    content: ""; display: block; width: 132px; height: 34px; margin: 0 0 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M126 26 Q66 -8 6 26' fill='none' stroke='%236F5412' stroke-opacity='.5' stroke-width='1' stroke-dasharray='1.5 4' stroke-linecap='round'/%3E%3Ccircle cx='126' cy='26' r='7.5' fill='%23C9962F' fill-opacity='.24'/%3E%3Ccircle cx='126' cy='26' r='3.8' fill='%23C9962F'/%3E%3Ccircle cx='102' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='78' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='54' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='6' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3C/svg%3E") no-repeat right center / contain;
+  }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) h1::before   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M126 26 Q66 -8 6 26' fill='none' stroke='%236F5412' stroke-opacity='.5' stroke-width='1' stroke-dasharray='1.5 4' stroke-linecap='round'/%3E%3Ccircle cx='126' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='102' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='78' cy='9.7' r='7.5' fill='%23C9962F' fill-opacity='.24'/%3E%3Ccircle cx='78' cy='9.7' r='3.8' fill='%23C9962F'/%3E%3Ccircle cx='54' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='6' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3C/svg%3E"); }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) h1::before     { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M126 26 Q66 -8 6 26' fill='none' stroke='%236F5412' stroke-opacity='.5' stroke-width='1' stroke-dasharray='1.5 4' stroke-linecap='round'/%3E%3Ccircle cx='126' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='102' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='78' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='54' cy='9.7' r='7.5' fill='%23C9962F' fill-opacity='.24'/%3E%3Ccircle cx='54' cy='9.7' r='3.8' fill='%23C9962F'/%3E%3Ccircle cx='30' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='6' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3C/svg%3E"); }
+  .wrap:has(nav.tabs a[href="/community"][aria-current]) h1::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M126 26 Q66 -8 6 26' fill='none' stroke='%236F5412' stroke-opacity='.5' stroke-width='1' stroke-dasharray='1.5 4' stroke-linecap='round'/%3E%3Ccircle cx='126' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='102' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='78' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='54' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='15.1' r='7.5' fill='%23C9962F' fill-opacity='.24'/%3E%3Ccircle cx='30' cy='15.1' r='3.8' fill='%23C9962F'/%3E%3Ccircle cx='6' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3C/svg%3E"); }
+  .wrap:has(nav.tabs a[href="/privacy"][aria-current]) h1::before   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M126 26 Q66 -8 6 26' fill='none' stroke='%236F5412' stroke-opacity='.5' stroke-width='1' stroke-dasharray='1.5 4' stroke-linecap='round'/%3E%3Ccircle cx='126' cy='26' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='102' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='78' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='54' cy='9.7' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='15.1' r='2.1' fill='%236F5412' fill-opacity='.5'/%3E%3Ccircle cx='6' cy='26' r='7.5' fill='%23C9962F' fill-opacity='.24'/%3E%3Ccircle cx='6' cy='26' r='3.8' fill='%23C9962F'/%3E%3C/svg%3E"); }
+
+  /* الظهر — الدعم: full daylight, the sun high behind the mark */
+  html:has(nav.tabs a[href="/support"][aria-current]) { background: #F6E3B2; }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) header.masthead {
+    color: var(--ink); padding-bottom: 46px;
+    background: linear-gradient(180deg, #F6E3B2 0, #FAEDCB 52%, #FBF4E6 100%);
+  }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) header.masthead::before {
+    top: -92px; bottom: auto; width: 300px; height: 300px; margin-left: -150px;
+    background: radial-gradient(circle, #FFFFFF 0, rgba(255,250,228,.92) 22%, rgba(255,238,186,.5) 46%, rgba(255,236,180,0) 70%);
+    box-shadow: none;
+  }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) header.masthead::after { display: none; }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) header.masthead > * { position: relative; }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) .brand { color: var(--ink); }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) .brand-sub { color: var(--gold-text); }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) .tagline { color: var(--ink-soft); }
+  .wrap:has(nav.tabs a[href="/support"][aria-current]) header.masthead .mark rect[fill="#8A1538"] { fill: #8A1538; }
+
+  /* العصر — الشروط: the long gold light, the sun coming down */
+  html:has(nav.tabs a[href="/terms"][aria-current]) { background: #F4DDA6; }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) header.masthead {
+    color: var(--ink);
+    background: linear-gradient(180deg, #F4DDA6 0, #F0C980 44%, #E9A65B calc(100% - 64px), #DD8546 100%);
+  }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) header.masthead::before {
+    left: 24%; bottom: -34px; width: 118px; height: 118px; margin-left: -59px;
+    background: radial-gradient(circle at 50% 40%, #FFF6D8, #FFDB8E 55%, #F6B553);
+    box-shadow: 0 0 0 18px rgba(255,240,196,.2), 0 0 0 46px rgba(255,240,196,.11), 0 0 90px 30px rgba(255,206,120,.6);
+  }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) header.masthead > * { position: relative; }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) .brand { color: var(--ink); }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) .brand-sub { color: #6B2A12; }
+  .wrap:has(nav.tabs a[href="/terms"][aria-current]) header.masthead .mark rect[fill="#8A1538"] { fill: #8A1538; }
+
+  /* المغرب — المجتمع: the majlis hour, the sun going under */
+  .wrap:has(nav.tabs a[href="/community"][aria-current]) header.masthead {
+    background: linear-gradient(180deg,
+      #1F1640 0, #3A2152 32%, #6A2E5B calc(100% - 176px),
+      #AE4C5D calc(100% - 92px), #E07A4C calc(100% - 30px), #F2A257 100%);
+  }
+  .wrap:has(nav.tabs a[href="/community"][aria-current]) header.masthead::before {
+    bottom: -70px;
+    background: radial-gradient(circle at 50% 36%, #FFE7B2, #FFC268 50%, #EE8538);
+    box-shadow: 0 0 0 16px rgba(255,186,116,.13), 0 0 0 38px rgba(255,168,98,.08), 0 0 90px 28px rgba(255,146,76,.55);
+  }
+  .wrap:has(nav.tabs a[href="/community"][aria-current]) header.masthead::after {
+    background: linear-gradient(90deg, transparent, rgba(255,214,150,.95) 28%, rgba(255,214,150,.95) 72%, transparent);
+  }
+
+  /* العشاء — الخصوصية: night, the moon and the stars */
+  .wrap:has(nav.tabs a[href="/privacy"][aria-current]) header.masthead {
+    padding-bottom: 76px;
+    background:
+      radial-gradient(1.2px 1.2px at 8% 18%, rgba(255,255,255,0.8) 50%, transparent 52%),
+      radial-gradient(1px 1px at 17% 52%, rgba(255,255,255,0.55) 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 26% 12%, rgba(255,255,255,0.7) 50%, transparent 52%),
+      radial-gradient(1px 1px at 36% 38%, rgba(255,255,255,0.5) 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 47% 9%, rgba(255,255,255,0.65) 50%, transparent 52%),
+      radial-gradient(1px 1px at 58% 30%, rgba(255,255,255,0.5) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 66% 14%, rgba(255,255,255,0.8) 50%, transparent 52%),
+      radial-gradient(1px 1px at 74% 46%, rgba(255,255,255,0.55) 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 83% 22%, rgba(255,255,255,0.7) 50%, transparent 52%),
+      radial-gradient(1px 1px at 92% 40%, rgba(255,255,255,0.5) 50%, transparent 52%),
+      radial-gradient(1px 1px at 12% 74%, rgba(255,255,255,0.4) 50%, transparent 52%),
+      radial-gradient(1.1px 1.1px at 88% 66%, rgba(255,255,255,0.45) 50%, transparent 52%),
+      radial-gradient(1px 1px at 52% 58%, rgba(255,255,255,0.35) 50%, transparent 52%),
+      linear-gradient(180deg, #120E2A 0, #1E1740 56%, #2C2254 100%);
+  }
+  .wrap:has(nav.tabs a[href="/privacy"][aria-current]) header.masthead::before {
+    left: 16%; top: calc(30px + env(safe-area-inset-top, 0px)); bottom: auto;
+    width: 46px; height: 46px; margin: 0;
+    background: transparent;
+    box-shadow: inset -13px 5px 0 0 #F4E7C2;
+    -webkit-filter: drop-shadow(0 0 14px rgba(244,231,194,.5)); filter: drop-shadow(0 0 14px rgba(244,231,194,.5));
+  }
+  .wrap:has(nav.tabs a[href="/privacy"][aria-current]) header.masthead::after {
+    background: linear-gradient(90deg, transparent, rgba(232,181,71,.7) 28%, rgba(232,181,71,.7) 72%, transparent);
+  }
+}
 
 /* ── التكيّف ─────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
